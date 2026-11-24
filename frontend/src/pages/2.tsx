@@ -67,7 +67,7 @@ const vipnetData = [
   { time: '23:00', value: 18 },
 ];
 
-// --- ДАННЫЕ ДЛЯ ЖУРНАЛА СОБЫТИЙ ---
+//  ДАННЫЕ ДЛЯ ЖУРНАЛА СОБЫТИЙ 
 const eventLogData = [
   { 
     key: '1', time: '02.09 12:29', object: { name: 'KAM-07 · Служебный проход', color: '#ff4d4f' }, type: 'Видеокамера', 
@@ -106,7 +106,7 @@ export function VoronezhPage() {
   return (
     <div style={{ padding: '24px', minHeight: '100vh' }}>
     
-      <h1 style={{ margin: '0 0 24px 0', fontSize: '28px', fontWeight: 'bold', color: '#000000' }}>
+      <h1 style={{ margin: '0 0 24px 0', fontSize: '28px', fontWeight: 'bold', color: '#ffffffd8'  }}>
         ВПП Воронеж (Чертовицкое)
       </h1>
 

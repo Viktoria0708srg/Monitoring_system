@@ -1,4 +1,4 @@
-import { Card, List, Tag, Typography, Button } from 'antd';
+import { Card, List, Typography } from 'antd';
 import { Link } from 'react-router-dom';
 const { Text } = Typography;
 
@@ -13,33 +13,69 @@ export function ActiveIncidents({ incidents, title, totalText }: ActiveIncidents
     <Card 
       title={
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-          <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-            <span style={{ fontSize: '18px', fontWeight: 'bold' }}>{title}</span>
-            <Tag color="#9c000d" style={{ borderRadius: '12px' }}>{totalText}</Tag>
+
+          
+            <span style={{ fontSize: '18px', fontWeight: '500' }}>{title}</span>
+
+            {/* Плашка с точкой */}
+            <div style={{
+              display: 'inline-flex',
+              alignItems: 'center',
+              backgroundColor: '#e48f8f49', 
+              color: '#9c000d',           
+              padding: '2px 10px', 
+              borderRadius: '12px',
+              fontSize: '12px', 
+              fontWeight: '500'
+            }}>
+              <div style={{ 
+                width: '6px', 
+                height: '6px', 
+                borderRadius: '50%', 
+                backgroundColor: '#9c000d', 
+                marginRight: '6px'          
+              }}></div>
+              {totalText}
+            </div>
+
           </div>
-          <Button type="link" size="small" style={{ padding: 0 }}>Все →</Button>
-        </div>
+        
       }
       style={{ borderRadius: '12px', textAlign: 'left', height: '100%' }}
-      bodyStyle={{ padding: '0' }} 
+      bodyStyle={{ padding: '0 16px 16px 16px' }} 
     >
       <List
         dataSource={incidents}
         renderItem={(item) => {
           // Контент одного инцидента
           const content = (
-            <div style={{ padding: '16px 24px', borderBottom: '1px solid #f0f0f0' }}>
+            <div style={{ 
+              padding: '8px 14px', 
+              backgroundColor: '#f7f9fa67', 
+              borderRadius: '10px', 
+              marginBottom: '10px', 
+              border: '1px solid #edf2f7' 
+            }}>
               <div style={{ display: 'flex', 
                 justifyContent: 'space-between', 
                 marginBottom: '4px' }}>
                   
-                <Text strong>{item.title}</Text>
-                <Text type="secondary" style={{ fontSize: '12px' }}>{item.time}</Text>
+                {/* Название с точкой */}
+                <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+                  <div style={{ 
+                    width: '8px', 
+                    height: '8px', 
+                    borderRadius: '50%', 
+                    backgroundColor: item.type === 'error' ? '#CE6767' : '#f8b268' 
+                  }}></div>
+                  <Text strong style={{ fontSize: '15px' }}>{item.title}</Text>
+                </div>
+
+                <Text type="secondary" style={{ fontSize: '14px' }}>{item.time}</Text>
               </div>
-              <div style={{ fontSize: '13px', 
-                color: '#5c6b7f', 
-                borderLeft: `3px solid ${item.type === 'error' ? '#9c000d' : '#faad14'}`, 
-                paddingLeft: '8px' }}>
+              
+              {/* Описание без полосы слева */}
+              <div style={{ fontSize: '14px', color: '#5c6b7f' }}>
                 {item.desc}
                 <br />
                 <Text type="secondary" style={{ fontSize: '12px' }}>{item.details}</Text>
@@ -47,10 +83,9 @@ export function ActiveIncidents({ incidents, title, totalText }: ActiveIncidents
             </div>
           );
 
-          // Если есть поле линк, оборачиваем его в кликабельную ссылку
           if (item.link) {
             return (
-              <Link to={item.link} style={{ display: 'block', color: 'inherit' }} className="incident-link">
+              <Link to={item.link} style={{ display: 'block', color: 'inherit' }}>
                 {content}
               </Link>
             );

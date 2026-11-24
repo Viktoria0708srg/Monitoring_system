@@ -12,21 +12,34 @@ interface KpiCardProps {
 export function KpiCard({ title, mainValue, subValue, percent = 0, errorText, goodText }: KpiCardProps) {
   
   const isGood = percent > 70;
-  const barColor = isGood ? '#00c298' : '#cf0003';
+  const barColor = isGood ? '#63BA69' : '#CE6767 ';
 
   return (
-    <Card style={{ width: '100%', borderRadius: '12px' }} bodyStyle={{ padding: '16px' }}>
+    <Card style={{ width: '100%', borderRadius: '12px' }} >
       
-      <div style={{ fontSize: '14px', textAlign: 'left', color: '#5c6b7f', fontWeight: '500', marginBottom: '4px' }}>
+      <div style={{ 
+        fontSize: '15px', 
+        textAlign: 'left', 
+        color: '#5c6b7f', 
+        fontWeight: '500', 
+        marginBottom: '4px' }}>
         {title}
       </div>
 
       <div style={{ display: 'flex', alignItems: 'baseline', marginBottom: '12px' }}>
-        <span style={{ fontSize: '26px', fontWeight: 'bold', color: '#111b2e', lineHeight: 1 }}>
+        <span style={{ 
+          fontSize: '26px', 
+          fontWeight: 'bold', 
+          color: '#111b2e', 
+          lineHeight: 1 }}>
           {mainValue}
         </span>
+
         {subValue && (
-          <span style={{ fontSize: '13px', color: '#8c9baa', marginLeft: '6px' }}>
+          <span style={{ 
+            fontSize: '14px', 
+            color: '#5c6b7f', 
+            marginLeft: '6px' }}>
             {subValue}
           </span>
         )}
@@ -50,15 +63,15 @@ export function KpiCard({ title, mainValue, subValue, percent = 0, errorText, go
           borderRadius: '12px', 
           fontSize: '12px', 
           fontWeight: '500',
-          backgroundColor: isGood ? '#8fe4d149' : '#e48f8f49',
-          color: isGood ? '#00c298' : '#9c000d'
+          backgroundColor: isGood ? '#63ba6963' : '#e48f8f49',
+          color: isGood ? '#326136' : '#9c000d'
         }}>
           <div style={{ 
             width: '6px', 
             height: '6px', 
             borderRadius: '50%', 
             marginRight: '6px',
-            backgroundColor: isGood ? '#00c298' : '#9c000d'
+            backgroundColor: isGood ? '#326136' : '#9c000d'
           }}></div>
 
           {isGood ? (goodText || "норма") : (errorText || "авария")}

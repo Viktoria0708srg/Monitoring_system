@@ -12,14 +12,15 @@ def get_cameras():
         Camera(id=1, name="Камера 1", checkPoint_id=1, isOnline=True, bitrate_mbps=4.5)
     ]
 
+# эдпоинт карточек
 @router.get("/stats")
 def get_stats():
 
-    cp_total, cp_online = 363, 150
-    cam_total, cam_online = 20, 18
+    cp_total, cp_online = 363, 350
+    cam_total, cam_online = 20, 11
     srv_total, srv_norm = 50, 39
-    vip_total, vip_active = 12, 7
-    kcod_value = 90.9 
+    vip_total, vip_active = 12, 10
+    kcod_value = 60.9 
 
     return {
         "checkpoints": {
@@ -48,3 +49,81 @@ def get_stats():
             "errorText": f"{vip_total - vip_active} нестабильных"
         }
     }
+
+# эдпоинт доступности инфраструктуры
+
+@router.get("/chart-data")
+def get_chart_data():
+    return[
+        { "time": '00:00', "type": 'Камеры', "value": 99.8 }, 
+        { "time": '07:00', "type": 'Камеры', "value": 95.5 },
+        { "time": '12:00', "type": 'Камеры', "value": 98.5 }, 
+        { "time": '20:00', "type": 'Камеры', "value": 99.3 },
+
+        { "time": '00:00', "type": 'Серверы', "value": 93.9 }, 
+        { "time": '07:00', "type": 'Серверы', "value": 99.8 }, 
+        { "time": '12:00', "type": 'Серверы', "value": 99.9 }, 
+        { "time": '20:00', "type": 'Серверы', "value": 98.9 },
+
+        { "time": '00:00', "type": 'ViPNet', "value": 98}, 
+        { "time": '07:00', "type": 'ViPNet', "value": 91},
+        { "time": '12:00', "type": 'ViPNet', "value": 97}, 
+        { "time": '20:00', "type": 'ViPNet', "value": 100},
+    ]
+
+#  активные инциденты
+
+@router.get("/incidents")
+def get_incidents():
+    return [
+        { 
+            "id": 1, 
+            "title": "МАПП Нехотеевка", 
+            "desc": "Потеря связи с видеосервером № 2", 
+            "time": "12 мин", 
+            "type": "error", 
+            "details": "8 камер недоступны" 
+        },
+        { 
+            "id": 2, 
+            "title": "ЖДПП Валуйки", 
+            "desc": "Канал ViPNet не поднялся после перезагрузки", 
+            "time": "41 мин", 
+            "type": "warning", 
+            "details": "нет данных 41 мин" 
+        },
+        { 
+            "id": 3, 
+            "title": "ВПП Воронеж (Чертовицкое)", 
+            "desc": "Заполнение архива 92 %", 
+            "time": "1 ч", 
+            "type": "warning", 
+            "details": "глубина архива 11 сут",
+            "link": "/voronezh" 
+        }
+    ]
+
+
+
+@router.get("/branches")
+def get_branches():
+
+    branches = [
+        { "key": "1", "name": "Белгородский", "pp": "17 / 18", "cams": "412 / 431", "servers": "38", "rtt": "28 мс", "index": 22 },
+        { "key": "2", "name": "Владивостокский", "pp": "31 / 40", "cams": "688 / 702", "servers": "61", "rtt": "41 мс", "index": 88 },
+        { "key": "3", "name": "Крымский", "pp": "9 / 11", "cams": "214 / 240", "servers": "22", "rtt": "63 мс", "index": 54 },
+        { "key": "4", "name": "Мурманский", "pp": "14 / 17", "cams": "301 / 305", "servers": "29", "rtt": "33 мс", "index": 91 },
+        { "key": "5", "name": "Ростовский", "pp": "19 / 21", "cams": "301 / 305", "servers": "29", "rtt": "30 мс", "index": 61 },
+        { "key": "6", "name": "Челябинский", "pp": "34 / 37", "cams": "301 / 305", "servers": "29", "rtt": "30 мс", "index": 90 },
+    ]
+    #  статус 
+    for b in branches:
+        if b["index"] <= 50:
+            b["status"] = "error"      
+        elif b["index"] <= 75:
+            b["status"] = "warn"      
+        else:
+            b["status"] = "ok"        
+
+    return branches
+

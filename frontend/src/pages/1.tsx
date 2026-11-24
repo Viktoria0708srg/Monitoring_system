@@ -11,39 +11,9 @@ import { Link } from 'react-router-dom';
 import { Button } from 'antd';
 import { useState, useEffect } from 'react';
 import { fetchStats } from '../api';
-
-const chartData = [
-  { time: '00:00', type: 'Камеры', value: 99.8 }, 
-  { time: '07:00', type: 'Камеры', value: 95.5 },
-  { time: '12:00', type: 'Камеры', value: 98.5 }, 
-  { time: '20:00', type: 'Камеры', value: 99.3 },
-
-  { time: '00:00', type: 'Серверы', value: 93.9 }, 
-  { time: '07:00', type: 'Серверы', value: 99.8 }, 
-  { time: '12:00', type: 'Серверы', value: 99.9 }, 
-  { time: '20:00', type: 'Серверы', value: 98.9 },
-
-  { time: '00:00', type: 'ViPNet', value: 98.6 }, 
-  { time: '07:00', type: 'ViPNet', value: 91.4 },
-  { time: '12:00', type: 'ViPNet', value: 97.0 }, 
-  { time: '20:00', type: 'ViPNet', value: 98.0 },
-];
-
-//активные инциденты
-const incidentsData = [
-  { id: 1, title: 'МАПП Нехотеевка', desc: 'Потеря связи с видеосервером № 2', time: '12 мин', type: 'error', details: '8 камер недоступны' },
-  { id: 2, title: 'ЖДПП Валуйки', desc: 'Канал ViPNet не поднялся после перезагрузки', time: '41 мин', type: 'warning', details: 'нет данных 41 мин' },
-  { id: 3, title: 'ВПП Воронеж (Чертовицкое)', desc: 'Заполнение архива 92 %', time: '1 ч', type: 'warning', details: 'глубина архива 11 сут',link: '/voronezh' },
-];
-
-//филиалы
-const branchesData = [
-  { key: '1', name: 'Белгородский', pp: '17 / 18', cams: '412 / 431', servers: '38', rtt: '28 мс', index: 72, status: 'warn' },
-  { key: '2', name: 'Владивостокский', pp: '31 / 40', cams: '688 / 702', servers: '61', rtt: '41 мс', index: 88, status: 'ok' },
-  { key: '3', name: 'Крымский', pp: '9 / 11', cams: '214 / 240', servers: '22', rtt: '63 мс', index: 54, status: 'error' },
-  { key: '4', name: 'Мурманский', pp: '14 / 17', cams: '301 / 305', servers: '29', rtt: '33 мс', index: 91, status: 'ok' },
-  { key: '5', name: 'Ростовский', pp: '19 / 21', cams: '301 / 305', servers: '29', rtt: '30 мс', index: 61, status: 'warn' },
-];
+import { fetchChartData } from '../api';
+import { fetchIncidents } from '../api';
+import { fetchBranches } from '../api';
 
 
 // график инцидентов за 14 дней
@@ -75,12 +45,31 @@ const equipmentData = [
 
 export function OverviewPage() {
   const [stats, setStats] = useState<any>(null);
+  const [chartData, setChartData] = useState<any[]>([]);
+  const [incidents, setIncidents] = useState<any[]>([]); 
+  const [branches, setBranches] = useState<any[]>([]);
 
-    useEffect(() => {
+  useEffect(() => {
+    //  кпи
     fetchStats()
       .then(data => setStats(data))
       .catch(err => console.error("Ошибка:", err));
+      
+  //  данные для графика
+    fetchChartData()
+      .then(data => setChartData(data))
+      .catch(err => console.error("Ошибка графика:", err));
+
+    fetchIncidents()
+      .then(data => setIncidents(data))
+      .catch(err => console.error("Ошибка инцидентов:", err));
   }, []);
+
+    // данные для филиалы
+  fetchBranches()
+  .then(data => setBranches(data))
+  .catch(err => console.error("Ошибка филиалов:", err));
+
 
   if (!stats) return <div style={{ padding: '24px' }}>Загрузка данных...</div>;
 
@@ -173,21 +162,20 @@ export function OverviewPage() {
 {/*-----------------------------*/}
 
       <Flex gap="middle" wrap="nowrap" style={{ marginBottom: '24px' }}>
-        <div style={{ flex: 2 }}>
+        <div style={{ flex: 2}}>
           <AvailabilityChart 
             title="Доступность инфраструктуры за 24 часа"
             data={chartData} 
-            // Передаем свою легенду прямо в заголовок карточки
             headerRight={
-              <div style={{ display: 'flex', gap: '16px', fontSize: '12px', fontWeight: 'normal', color: '#8c9baa' }}>
+              <div style={{ display: 'flex', gap: '16px', fontSize: '14px', fontWeight: 'normal', color: '#5c6b7f' }}>
                 <span style={{ display: 'flex', alignItems: 'center', gap: '4px' }}>
                   <span style={{ width: '8px', height: '8px', borderRadius: '50%', backgroundColor: '#1890ff' }}></span> Камеры
                 </span>
                 <span style={{ display: 'flex', alignItems: 'center', gap: '4px' }}>
-                  <span style={{ width: '8px', height: '8px', borderRadius: '50%', backgroundColor: '#52c41a' }}></span> Серверы
+                  <span style={{ width: '8px', height: '8px', borderRadius: '50%', backgroundColor: '#63BA69' }}></span> Серверы
                 </span>
                 <span style={{ display: 'flex', alignItems: 'center', gap: '4px' }}>
-                  <span style={{ width: '8px', height: '8px', borderRadius: '50%', backgroundColor: '#d12e2e' }}></span> ViPNet
+                  <span style={{ width: '8px', height: '8px', borderRadius: '50%', backgroundColor: '#CE6767 ' }}></span> ViPNet
                 </span>
               </div>
             }
@@ -198,13 +186,15 @@ export function OverviewPage() {
           <ActiveIncidents 
             title="Активные инциденты"
             totalText="9 открытых"
-            incidents={incidentsData} />
+            incidents={incidents} />
         </div>
       </Flex>
 
   {/*------------------------------*/}
       <Flex gap="middle" wrap="nowrap" style={{ marginBottom: '24px' }}>
-        <div style={{ flex: 2, minWidth: 0 }}><BranchTable data={branchesData} /></div>
+        <div style={{ flex: 2, minWidth: 0 }}>
+          <BranchTable data={branches} />
+        </div>
 
         <div style={{ flex: 1, minWidth: 0 }}>
           <DataCenterStats 
@@ -222,8 +212,8 @@ export function OverviewPage() {
       </Flex>
 
 {/*-----------------------------------*/}
-      <Flex gap="middle" wrap="nowrap" >
-        <div style={{ flex: 1 }}>
+      <Flex gap="middle" wrap="nowrap" style={{ height: '410px' }} >
+        <div style={{ flex: 2 }}>
           <ProblemPoints 
             data={[
               {name:'МАПП Нехотеевка', count: 24},
@@ -235,13 +225,13 @@ export function OverviewPage() {
             ]} />
         </div>
 
-        <div style={{ flex: 1 }}>
+        <div style={{ flex: 3}}>
           <IncidentsChart 
             title="Инциденты за 14 дней"
             data={incidentsChartData}/>
         </div>
 
-        <div style={{ flex: 1 }}>
+        <div style={{ flex: 3}}>
           <EquipmentPark 
             title="Парк оборудования"
             total={8214}

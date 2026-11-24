@@ -1,3 +1,10 @@
+/*       МОИ ЦВЕТА
+   красный: '#CE6767 ' / '#e48f8f49'
+   зеленый: '#63BA69'/ '#63ba6963' 
+   синий:   #1890ff
+   оранж:   #cf7713 / #e4d08f49
+ */
+
 body {
   margin: 0;
   padding: 0;
@@ -5,18 +12,32 @@ body {
   background: 
     radial-gradient(circle at 100% 0%, rgba(33, 92, 201, 0.8) 0%, transparent 50%),
     radial-gradient(circle at 0% 100%, rgba(14, 81, 168, 0.849) 0%, transparent 40%),
-    
-    /* (самый нижний слой) */
     linear-gradient(135deg, #002261 0%, #0f725d 50%);
   background-attachment: fixed;
-  font-family:  'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  font-family: 'Verdana', sans-serif;
 }
 
+/* СТИЛИ ДЛЯ КАРТОЧЕК */
+
 .ant-card {
-  background-color: rgba(255, 255, 255, 0.75); 
-  border: 0.5px solid #ffffff85; 
+  background-color: rgba(255, 255, 255, 0.8) !important; 
+  border: 0.5px solid #ffffff85 !important; 
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04); 
-  transition: all 0.3s ease; }
+  transition: all 0.3s ease;
+}
+
+/* Убираем линию под заголовком карточки и делаем шапку компактнее */
+.ant-card-head {
+  border-bottom: none !important;
+  min-height: 48px !important; 
+}
+
+/* Убираем лишние отступы у тела карточки, чтобы таблица поднялась выше */
+.ant-card-body {
+  padding:  16px !important;
+}
+
+/* СТИЛИ ДЛЯ ТАБЛИЦ  */
 
 /* Убираем белый фон у обертки таблицы */
 .ant-table, 
@@ -24,17 +45,39 @@ body {
   background-color: transparent !important;
 }
 
-/* Делаем шапку таблицы прозрачной */
+/*  шапка таблицы полупрозрачная */
 .ant-table-thead > tr > th {
-  background-color: transparent !important;
-  border-bottom: 1px solid #d9d9d9 !important; /* Оставляем линию снизу для красоты */
+  background-color: #f7f9fa67 !important; 
+  border-bottom: none !important; 
   color: #5c6b7f !important; 
+  padding: 12px 16px !important; 
+  font-weight: 600 !important;
+  border-radius: 0 !important; 
 }
 
-/* Делаем строки таблицы прозрачными */
+/* Скругляем углы у шапки таблицы */
+.ant-table-thead > tr > th:first-child {
+  border-top-left-radius: 8px !important;
+  border-bottom-left-radius: 8px !important;
+}
+.ant-table-thead > tr > th:last-child {
+  border-top-right-radius: 8px !important;
+  border-bottom-right-radius: 8px !important;
+}
+
+/* Делаем строки таблицы прозрачными и даем им нормальные отступы */
 .ant-table-tbody > tr > td {
   background-color: transparent !important;
-  border-bottom: 1px solid rgba(0,0,0,0.05) !important; /* Легкая линия между строками */
+  border-bottom: 1px solid rgba(0,0,0,0.05) !important; 
+  padding: 12px 16px !important;
 }
 
+/* Убираем линию под последней строкой */
+.ant-table-tbody > tr:last-child > td {
+  border-bottom: none !important;
+}
 
+/* Убираем белый фон при наведении на строку */
+.ant-table-tbody > tr:hover > td {
+  background-color: rgba(255, 255, 255, 0.2) !important;
+}

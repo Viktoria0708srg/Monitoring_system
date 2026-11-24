@@ -13,7 +13,7 @@ export function AvailabilityChart({ data, title, headerRight }: ChartProps) {
     <Card 
       title={
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', textAlign: 'left' }}>
-          <div style={{ fontSize: '18px', fontWeight: 'bold' }}>{title}</div>
+          <div style={{ fontSize: '18px', fontWeight: '500' }}>{title}</div>
           {headerRight} 
         </div>
       }
@@ -26,15 +26,17 @@ export function AvailabilityChart({ data, title, headerRight }: ChartProps) {
         yField="value" 
         seriesField="type" 
         smooth 
-        height={250} 
+        height={290} 
         tooltip={false}
+        style={{
+          lineWidth: 1.5, 
+        }}
         
-        // ГЛАВНАЯ МАГИЯ: colorField + scale
         colorField="type"
         scale={{
           color: {
             domain: ['Камеры', 'Серверы', 'ViPNet'],
-            range: ['#1890ff', '#52c41a', '#d12e2e'],
+            range: ['#1890ff', '#63BA69', '#CE6767 '],
           },
           y: {
             domainMin: 90,
@@ -42,7 +44,7 @@ export function AvailabilityChart({ data, title, headerRight }: ChartProps) {
           }
         }}
 
-        point={{ size: 4, shape: 'circle', style: { fill: '#fff', lineWidth: 2 } }}
+        point={{ size: 1, shape: 'circle', style: { fill: '#ddddddcb', lineWidth: 1.5 } }}
         
         yAxis={{ 
           label: { 
@@ -51,7 +53,7 @@ export function AvailabilityChart({ data, title, headerRight }: ChartProps) {
           } 
         }}
         xAxis={{ 
-          label: { style: { fill: '#8c9baa', fontSize: 10 } } 
+          label: { style: { fill: '#5c6b7f', fontSize: 10 } } 
         }}
         legend={false}
       />

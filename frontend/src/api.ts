@@ -3,7 +3,6 @@ import axios from 'axios';
 export const fetchCameras = async () => {
   const response = await axios.get('/api/cameras');
   
-  // Переводим ответ бэкенда в формат, который ждет таблица
   return response.data.map((cam: any) => ({
     key: String(cam.id),
     id: `KAM-0${cam.id}`,
@@ -19,5 +18,20 @@ export const fetchCameras = async () => {
 
 export const fetchStats = async () => {
   const response = await axios.get('/api/stats');
+  return response.data;
+};
+
+export const fetchChartData = async () => {
+  const response = await axios.get('/api/chart-data');
+  return response.data;
+};
+
+export const fetchIncidents = async () => {
+  const response = await axios.get('/api/incidents');
+  return response.data;
+};
+
+export const fetchBranches = async () => {
+  const response = await axios.get('/api/branches');
   return response.data;
 };

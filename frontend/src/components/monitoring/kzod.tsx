@@ -17,62 +17,60 @@ export function DataCenterStats({
   return (
     <Card 
       title={
-        <div style={{ display: 'flex', 
-          justifyContent: 'space-between', 
-          alignItems: 'center' }}>
-          <span style={{ fontSize: '18px', fontWeight: 'bold' }}>КЦОД — центр обработки данных</span>
-          <Tag color="success" style={{ borderRadius: '12px', margin: 0 }}>Норма</Tag>
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+          <span style={{ fontSize: '18px', fontWeight: '500' }}>КЦОД — центр обработки данных</span>
+
         </div>
       }
-      style={{ borderRadius: '13px', textAlign: 'left', height: '100%' }}>
+      style={{ borderRadius: '13px', textAlign: 'left', height: '100%' }}
+      styles={{ body: { padding: '16px 24px' } }} 
+    >
         
-      <div style={{ display: 'flex', 
-        justifyContent: 'space-around',
-        marginBottom: '24px' }}>
+      <div style={{ display: 'flex', justifyContent: 'space-around', marginBottom: '24px' }}>
         <div style={{ textAlign: 'center' }}>
-
           <Progress 
             type="circle" 
             percent={clusterLoad} 
             size={90} 
             strokeWidth={12}
-            strokeColor="#80EE98"/>
-
-          <div style={{ marginTop: '8px', 
-            fontSize: '13px', 
-            fontWeight: 500 }}>Нагрузка кластера</div>
+            strokeColor="#66bea4"
+          />
+          <div style={{ marginTop: '8px', fontSize: '13px', fontWeight: 500 }}>Нагрузка кластера</div>
           <div style={{ fontSize: '12px', color: '#8c9baa' }}>{clusterNodes}</div>
         </div>
         <div style={{ textAlign: 'center' }}>
-
           <Progress 
             type="circle" 
             percent={storageLoad} 
             size={90} 
             strokeWidth={12}
-            strokeColor="#09D1C7" />
-            
-          <div style={{ marginTop: '8px', 
-            fontSize: '13px', 
-            fontWeight: 500 }}>Использование СХД</div>
-          <div style={{ fontSize: '12px', 
-            color: '#8c9baa' }}>{storageSize}</div>
+            strokeColor="#66bea4" 
+          />
+          <div style={{ marginTop: '8px', fontSize: '13px', fontWeight: 500 }}>Использование СХД</div>
+          <div style={{ fontSize: '12px', color: '#8c9baa' }}>{storageSize}</div>
         </div>
       </div>
 
-      <div style={{ display: 'flex', 
-        flexDirection: 'column', 
-        gap: '12px', 
-        fontSize: '13px' }}>
+      <div style={{ display: 'flex', flexDirection: 'column', fontSize: '13px' }}>
         {[
-          { label: 'Доступность сервисов', value: availability, color: '#52c41a' },
-          { label: 'ИБП - автономность', value: ups, color: '#52c41a' },
-          { label: 'Температура', value: `${temperature} °C`, color: tempStatus === 'warn' ? '#faad14' : '#52c41a' },
-          { label: 'Влажность', value: humidity, color: '#52c41a' },
-        ].map((item, i) => (
-          <div key={i} style={{ display: 'flex', justifyContent: 'space-between' }}>
-            <span><span style={{ color: item.color, marginRight: '8px' }}>●</span>{item.label}</span>
-            <b style={{ color: item.label === 'Температура' && tempStatus === 'warn' ? '#faad14' : '#111b2e' }}>{item.value}</b>
+          { label: 'Доступность сервисов', value: availability, color: '#63BA69' },
+          { label: 'ИБП - автономность', value: ups, color: '#63BA69' },
+          { label: 'Температура холодного коридора', value: `${temperature} °C`, color: tempStatus === 'warn' ? '#cf7713' : '#00a17e' },
+          { label: 'Влажность', value: humidity, color: '#63BA69' },
+        ].map((item, i, arr) => (
+          <div key={i} style={{ 
+            display: 'flex', 
+            justifyContent: 'space-between',
+            padding: '10px 0', // отступы сверху и снизу внутри строки
+            borderBottom: i < arr.length - 1 ? '1px solid rgba(0, 0, 0, 0.06)' : 'none' 
+          }}>
+            <span>
+              <span style={{ color: item.color, marginRight: '8px' }}>●</span>
+              {item.label}
+            </span>
+            <b style={{ color: item.label.includes('Температура') && tempStatus === 'warn' ? '#cf7713' : '#111b2e' }}>
+              {item.value}
+            </b>
           </div>
         ))}
       </div>
