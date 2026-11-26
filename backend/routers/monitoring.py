@@ -103,7 +103,7 @@ def get_incidents():
         }
     ]
 
-
+#  филиалы
 
 @router.get("/branches")
 def get_branches():
@@ -126,4 +126,72 @@ def get_branches():
             b["status"] = "ok"        
 
     return branches
+
+#  проблемные пп
+
+@router.get("/problemPoints")
+def get_problemPoints():
+    return[
+        {"name":'МАПП Нехотеевка', "count": 24},
+        {"name": 'ЖДПП Валуйки', "count": 18} ,
+        {"name": 'ДАПП Колотиловка', "count": 13},
+        {"name": 'МАПП Шебекино', "count": 11},
+        {"name": 'ЖДПП Головчино', "count": 8},
+        {"name": 'МАПП Ровеньки', "count": 10},
+    ]
+
+#  инциденты 14 дней
+
+@router.get("/14days")
+def get_14days():
+    return [
+        { "date": "19", "type": "Предупреждение", "count": 5 }, 
+        { "date": "19", "type": "Авария", "count": 2 },
+        { "date": "20", "type": "Предупреждение", "count": 6 }, 
+        { "date": "20", "type": "Авария", "count": 2 },
+        { "date": "21", "type": "Предупреждение", "count": 4 }, 
+        { "date": "21", "type": "Авария", "count": 5 },
+        { "date": "22", "type": "Предупреждение", "count": 5 }, 
+        { "date": "22", "type": "Авария", "count": 3 },
+        { "date": "23", "type": "Предупреждение", "count": 8 }, 
+        { "date": "23", "type": "Авария", "count": 4 },
+        { "date": "24", "type": "Предупреждение", "count": 7 }, 
+        { "date": "24", "type": "Авария", "count": 7 },
+        { "date": "25", "type": "Предупреждение", "count": 6 }, 
+        { "date": "25", "type": "Авария", "count": 5 },
+        { "date": "26", "type": "Предупреждение", "count": 3 }, 
+        { "date": "26", "type": "Авария", "count": 2 },
+        { "date": "27", "type": "Предупреждение", "count": 2 }, 
+        { "date": "27", "type": "Авария", "count": 1 },
+        { "date": "28", "type": "Предупреждение", "count": 4 }, 
+        { "date": "28", "type": "Авария", "count": 4 },
+        { "date": "29", "type": "Предупреждение", "count": 7 }, 
+        { "date": "29", "type": "Авария", "count": 6 },
+        { "date": "30", "type": "Предупреждение", "count": 9 }, 
+        { "date": "30", "type": "Авария", "count": 8 },
+        { "date": "31", "type": "Предупреждение", "count": 6 }, 
+        { "date": "31", "type": "Авария", "count": 4 },
+        { "date": "1", "type": "Предупреждение", "count": 4 }, 
+        { "date": "1", "type": "Авария", "count": 8 },
+    ]
+        
+
+    # парк оборудования
+
+@router.get("/park")
+def get_park():
+    data = [
+        { "name": "Камеры", "value": 545 },
+        { "name": "Серверы", "value": 202 },
+        { "name": "Коммутаторы", "value": 720 },
+        { "name": "ИБП", "value": 279 },
+        { "name": "Прочее", "value": 132 },
+    ]
+    total = sum(item["value"] for item in data)
+    
+    return {
+        "total": total,
+        "data": data
+    }
+
 

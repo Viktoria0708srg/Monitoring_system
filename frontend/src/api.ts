@@ -35,3 +35,19 @@ export const fetchBranches = async () => {
   const response = await axios.get('/api/branches');
   return response.data;
 };
+
+
+export const fetchProblemPoints = async () => {
+  const response = await axios.get('/api/problemPoints');
+  return response.data;
+};
+
+export const fetch14Days = async () => {
+  const response = await axios.get('/api/14days');
+  return response.data;
+};
+
+export const fetchPark = async () => {
+  const response = await axios.get('/api/park');
+  return response.data;
+};

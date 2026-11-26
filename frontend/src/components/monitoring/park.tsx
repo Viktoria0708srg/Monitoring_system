@@ -7,7 +7,7 @@ export function EquipmentPark({ data, total, title }: {
   total: number; 
   title: string; 
 }) {
-  const colors = ['#80EE98', '#0C6478', '#15919B', '#09D1C7', '#46DFB1'];
+  const colors = ['#e256afb9', '#e2cf56bb', '#56e289a9', '#56afe2b6', '#8956e2c4'];
 
   return (
     <Card 
@@ -46,7 +46,7 @@ export function EquipmentPark({ data, total, title }: {
             height={350} 
           />
 
-          {/* Цифра в центре */}
+      {/* Цифра в центре */}
           <div style={{ position: 'absolute', top: '50%', left: '50%', transform: 'translate(-50%, -50%)', textAlign: 'center', pointerEvents: 'none' }}>
             <div style={{ fontSize: '20px', fontWeight: 'bold' }}>{total.toLocaleString('ru-RU')}</div>
             <div style={{ fontSize: '12px', color: '#8c9baa' }}>устройств</div>

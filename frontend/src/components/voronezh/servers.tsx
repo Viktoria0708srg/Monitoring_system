@@ -1,6 +1,6 @@
 import { Card, Progress, Tag } from 'antd';
 
-const ServerProgress = ({ label, percent, color = '#00c298' }: { label: string, percent: number, color?: string }) => (
+const ServerProgress = ({ label, percent, color = '#63BA69' }: { label: string, percent: number, color?: string }) => (
   <div style={{ flex: 1 }}>
     <div style={{ marginBottom: '4px', fontSize: '12px' }}>{label} <b>{percent} %</b></div>
     <Progress percent={percent} showInfo={false} strokeColor={color} size={['100%', 4]} />
@@ -11,7 +11,7 @@ export function ServersList({ servers, otherEquipment }: { servers: any[], other
   return (
     <Card 
       title={<span style={{ fontSize: '18px', fontWeight: 'bold' }}>Серверы и оборудование</span>}
-      extra={<Tag color='#00c298' style={{ borderRadius: '12px' }}>3 в норме</Tag>}
+      extra={<Tag color='#63BA69' style={{ borderRadius: '12px' }}>3 в норме</Tag>}
       style={{ borderRadius: '12px', textAlign: 'left', height: '100%' }}
       bodyStyle={{ padding: '16px' }}>
 
@@ -21,7 +21,7 @@ export function ServersList({ servers, otherEquipment }: { servers: any[], other
           {/* Шапка сервера */}
           <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '8px' }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-              <span style={{ color: '#00c298' }}>●</span>
+              <span style={{ color: '#63BA69' }}>●</span>
               <span style={{ fontWeight: 'bold' }}>{srv.name}</span>
             </div>
             <span style={{ fontSize: '12px', color: '#8c9baa' }}>Аптайм {srv.uptime}</span>
@@ -44,7 +44,7 @@ export function ServersList({ servers, otherEquipment }: { servers: any[], other
         <div style={{ color: '#8c9baa', marginBottom: '8px' }}>Прочее оборудование</div>
         {otherEquipment.map((item, index) => (
           <div key={index} style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '8px' }}>
-            <span><span style={{ color: '#00c298', marginRight: '8px' }}>●</span>{item.label}</span>
+            <span><span style={{ color: '#63BA69', marginRight: '8px' }}>●</span>{item.label}</span>
             <b>{item.value}</b>
           </div>
         ))}

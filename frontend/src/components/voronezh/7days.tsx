@@ -16,7 +16,10 @@ export function CamerasAvailability({ data }: { data: any[] }) {
             <div style={{ fontSize: '16px', fontWeight: 'bold' }}>Доступность камер за 7 дней</div>
           </div>
 
-          <Tag color="success" style={{ borderRadius: '12px', margin: 0, color: '#00c298', backgroundColor: '#e6f9f0' }}>
+          <Tag color="success" style={{ borderRadius: '12px', 
+            margin: 0, 
+            color: '#326136', 
+            backgroundColor: '#63ba6963' }}>
             ср. {average.replace('.', ',')} %
           </Tag>
         </div>

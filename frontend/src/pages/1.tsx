@@ -10,44 +10,16 @@ import { EquipmentPark } from '../components/monitoring/park';
 import { Link } from 'react-router-dom';
 import { Button } from 'antd';
 import { useState, useEffect } from 'react';
-import { fetchStats } from '../api';
-import { fetchChartData } from '../api';
-import { fetchIncidents } from '../api';
-import { fetchBranches } from '../api';
-
-
-// график инцидентов за 14 дней
-const incidentsChartData = [
-  { date: '19', type: 'Предупреждение', count: 5 }, { date: '19', type: 'Авария', count: 2 },
-  { date: '20', type: 'Предупреждение', count: 6 }, { date: '20', type: 'Авария', count: 2 },
-  { date: '21', type: 'Предупреждение', count: 4 }, { date: '21', type: 'Авария', count: 5 },
-  { date: '22', type: 'Предупреждение', count: 5 }, { date: '22', type: 'Авария', count: 3 },
-  { date: '23', type: 'Предупреждение', count: 8 }, { date: '23', type: 'Авария', count: 4 },
-  { date: '24', type: 'Предупреждение', count: 7 }, { date: '24', type: 'Авария', count: 7 },
-  { date: '25', type: 'Предупреждение', count: 6 }, { date: '25', type: 'Авария', count: 5 },
-  { date: '26', type: 'Предупреждение', count: 3 }, { date: '26', type: 'Авария', count: 2 },
-  { date: '27', type: 'Предупреждение', count: 2 }, { date: '27', type: 'Авария', count: 1 },
-  { date: '28', type: 'Предупреждение', count: 4 }, { date: '28', type: 'Авария', count: 4 },
-  { date: '29', type: 'Предупреждение', count: 7 }, { date: '29', type: 'Авария', count: 6 },
-  { date: '30', type: 'Предупреждение', count: 9 }, { date: '30', type: 'Авария', count: 8 },
-  { date: '31', type: 'Предупреждение', count: 6 }, { date: '31', type: 'Авария', count: 4 },
-  { date: '1', type: 'Предупреждение', count: 4 }, { date: '1', type: 'Авария', count: 3 },
-];
-
-const equipmentData = [
-  { name: 'Камеры', value: 4999 },
-  { name: 'Серверы', value: 742 },
-  { name: 'Коммутаторы', value: 1120 },
-  { name: 'ИБП', value: 688 },
-  { name: 'Прочее', value: 665 },
-];
-
+import { fetchStats, fetchChartData, fetchIncidents, fetchBranches, fetchProblemPoints, fetch14Days, fetchPark } from '../api';
 
 export function OverviewPage() {
   const [stats, setStats] = useState<any>(null);
   const [chartData, setChartData] = useState<any[]>([]);
   const [incidents, setIncidents] = useState<any[]>([]); 
   const [branches, setBranches] = useState<any[]>([]);
+  const [problemPoints, setProblemPoints] = useState<any[]>([]);
+  const [incidentsChart, setIncidentsChart] = useState<any[]>([]);
+  const [park, setPark] = useState<any>(null); 
 
   useEffect(() => {
     //  кпи
@@ -65,10 +37,23 @@ export function OverviewPage() {
       .catch(err => console.error("Ошибка инцидентов:", err));
   }, []);
 
-    // данные для филиалы
-  fetchBranches()
-  .then(data => setBranches(data))
-  .catch(err => console.error("Ошибка филиалов:", err));
+    // данные для филиалов
+    fetchBranches()
+      .then(data => setBranches(data))
+      .catch(err => console.error("Ошибка филиалов:", err));
+
+    fetchProblemPoints()
+      .then(data => setProblemPoints(data))
+      .catch(err => console.error("Ошибка проблемных пунктов:", err));
+
+    
+    fetch14Days()
+      .then(data => setIncidentsChart(data))
+      .catch(err => console.error("Ошибка графика 14 дней:", err));
+
+    fetchPark()
+      .then(data => setPark(data)) 
+      .catch(err => console.error("Ошибка парка:", err));
 
 
   if (!stats) return <div style={{ padding: '24px' }}>Загрузка данных...</div>;
@@ -76,6 +61,7 @@ export function OverviewPage() {
 
   return (
     <div style={{ padding: '24px',  minHeight: '100vh' }}>
+
       
       {/* ЗАГОЛОВОК С КНОПКОЙ  */}
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: '24px', textAlign: 'left' }}>
@@ -214,29 +200,21 @@ export function OverviewPage() {
 {/*-----------------------------------*/}
       <Flex gap="middle" wrap="nowrap" style={{ height: '410px' }} >
         <div style={{ flex: 2 }}>
-          <ProblemPoints 
-            data={[
-              {name:'МАПП Нехотеевка', count: 24},
-              {name: 'ЖДПП Валуйки', count: 18} ,
-              {name: 'ДАПП Колотиловка', count: 13},
-              {name: 'МАПП Шебекино', count: 11},
-              {name: 'ЖДПП Головчино', count: 8},
-              {name: 'МАПП Ровеньки', count: 6},
-            ]} />
+          <ProblemPoints data={problemPoints} />
         </div>
 
         <div style={{ flex: 3}}>
           <IncidentsChart 
             title="Инциденты за 14 дней"
-            data={incidentsChartData}/>
+            data={incidentsChart} />
         </div>
 
-        <div style={{ flex: 3}}>
+         <div style={{ flex: 3 }}>
           <EquipmentPark 
             title="Парк оборудования"
-            total={8214}
-            data={equipmentData}/>
-        </div>
+            total={park?.total || 0}   
+            data={park?.data || []}  />
+          </div>
       </Flex>
 
     </div>

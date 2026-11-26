@@ -14,7 +14,10 @@ export function ViPNetChart({ data }: { data: any[] }) {
             <div style={{ fontSize: '16px', fontWeight: 'bold' }}>Загрузка канала ViPNet</div>
           </div>
 
-          <Tag color="blue" style={{ borderRadius: '12px', margin: 0, color: '#00c298', backgroundColor: '#e6fff8' }}>
+          <Tag color="blue" style={{ borderRadius: '12px', 
+            margin: 0, 
+            color: '#326136', 
+            backgroundColor: '#63ba6963' }}>
             пик {maxValue}
           </Tag>
         </div>
@@ -49,9 +52,9 @@ export function ViPNetChart({ data }: { data: any[] }) {
         }}
         
         style={{
-          fill: 'l(270) 0:#ffffff 1:#00c298',
+          fill: 'l(270) 0:#ffffff 1:#63BA69',
           fillOpacity: 0.3,
-          stroke: '#00c298',
+          stroke: '#63BA69',
           lineWidth: 2,
         }}
 

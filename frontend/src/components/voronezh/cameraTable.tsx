@@ -1,4 +1,11 @@
-import { Card, Table, Tag } from 'antd';
+import { Card, Table } from 'antd';
+
+// Настраиваем цвета для плашек (как в branches.tsx)
+const statusMap: any = {
+  'Онлайн': { bg: '#63ba6963', text: '#326136' },
+  'Без записи': { bg: '#e4d08f49', text: '#cf7713' },
+  'Офлайн': { bg: '#e48f8f49', text: '#9c000d' }
+};
 
 export function CamerasTable({ data }: { data: any[] }) {
   const columns = [
@@ -16,10 +23,21 @@ export function CamerasTable({ data }: { data: any[] }) {
       title: 'Статус', 
       dataIndex: 'status',
       render: (status: string) => {
-        let color = '#00c298';
-        if (status === 'Офлайн') color = 'error';
-        if (status === 'Без записи') color = 'warning';
-        return <Tag color={color} style={{ borderRadius: '12px' }}>{status}</Tag>;
+        const s = statusMap[status] || statusMap['Онлайн']; // Защита от неизвестного статуса
+        return (
+          <div style={{
+            display: 'inline-flex',
+            alignItems: 'center',
+            backgroundColor: s.bg,
+            color: s.text,
+            padding: '2px 10px', 
+            borderRadius: '12px',
+            fontSize: '12px',
+            fontWeight: '500',
+          }}>
+            {status}
+          </div>
+        );
       }
     },
     { title: 'Разрешение · FPS', dataIndex: 'res' },
